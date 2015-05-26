@@ -5,7 +5,7 @@ En este proyecto se explica cómo configurar un proyecto android para ser usado 
 <h2>Registrarse a Google Cloud Messaging</h2>
 
 En este paso se considera que ya se hizo el previo registro de un nuevo proyecto en la consola de Google Cloud Messaging.
-Como primer paso Debemos implementar en metodo <strong>registrarEnBackground()</strong>, el cual nos realizará el registro.
+Como primer paso Debemos implementar el metodo <strong>registrarEnBackground()</strong>, el cual nos realizará el registro.
 
 <pre>
 <code>
