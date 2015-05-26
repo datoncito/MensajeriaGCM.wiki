@@ -9,8 +9,33 @@ Como primer paso Debemos implementar el metodo <strong>registrarEnBackground()</
 
 <pre>
 <code>
-private  void registrarEnBackground(){
+ private  void registrarEnBackground(){
         textoRegistro= (TextView) findViewById(R.id.textoRegistro);
+        new AsyncTask<String, Integer, String>() {
+            @Override
+            protected String doInBackground(String... strings) {
+                String msg="";
+                try{
+                    if(gcm==null){
+                        gcm= GoogleCloudMessaging.getInstance(ctx);
+                    }
+                    //Este simple método realiza el registro!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+                    registroId=gcm.register(SENDER_id);
+                    msg="Dispositivo registrado con id="+registroId;
+                    /******************************************************************************************
+                    Una vez obtenido el registro debemos transferirlo a través de http para que se guarde en el servidor
+                     **************************************************************************************************/
+                    String servidorulr="http://campitos-ley.whelastic.net/uv/servicios/celulares/registrar-mensajeria";
+                    Map<String, String> paramos=new HashMap<String, String>();
+
+
+                }catch(Exception e){
+
+                }
+
+                return msg;
+            }
+        }.execute(null,null,null);
     }
 </code>
 </pre>
